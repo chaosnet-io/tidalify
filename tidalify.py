@@ -124,7 +124,11 @@ def fallback_deeplink(title: str | None, artist: str | None, *, limit: int = 8) 
         )
 
     query = " ".join(x for x in (title, artist) if x)
-    candidates = search_tracks(query, limit=limit)
+    try:
+        # interactive=False: never hijack a normal run with a browser login.
+        candidates = search_tracks(query, limit=limit, interactive=False)
+    except RuntimeError as e:
+        raise TidalifyError(str(e)) from e
     if not candidates:
         raise TidalifyError(f"No TIDAL search results for {query!r}.")
 

@@ -43,9 +43,20 @@ Phase 1 (the happy path) needs nothing but Python 3 and TIDAL.app. To enable
 the search fallback:
 
 ```bash
-./setup.sh          # creates .venv, installs tidalapi
+./setup.sh          # creates .venv, installs tidalapi, and apfel (via brew)
 ./tidalify --login  # one-time TIDAL browser sign-in (token cached in ~/.config/tidalify)
 ```
+
+### Dependencies
+
+| What | When it's needed | Install |
+|---|---|---|
+| Python 3, TIDAL.app | always (Phase 1) | already present |
+| [`tidalapi`](https://github.com/tamland/python-tidal) | fallback: catalog search | `setup.sh` (pip, in `.venv`) |
+| [`apfel`](https://apfel.franzai.com) | fallback: auto-pick the match | `brew install apfel` (needs Apple Intelligence, macOS 26+) |
+
+`apfel` is **optional**: without it the fallback still runs — it just lists the
+candidate tracks for you to pick manually instead of choosing automatically.
 
 Optional — put it on your PATH:
 
