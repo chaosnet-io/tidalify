@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Wrapper: run tidalify.py under the project venv (falls back to system python3
+# for the zero-dependency Phase 1 path if the venv isn't set up yet).
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="$DIR/.venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3)"
+exec "$PY" "$DIR/tidalify.py" "$@"
